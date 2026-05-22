@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiMo Chat - Build AI Chatbots in Minutes</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--bg:#fafafa;--surface:#fff;--border:#e2e8f0;--primary:#8b5cf6;--primary-light:#ede9fe;--accent:#06b6d4;--text:#1e293b;--muted:#64748b;--green:#10b981}
+        body{font-family:-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        .container{max-width:1000px;margin:0 auto;padding:0 24px}
+        header{padding:20px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+        .logo{font-weight:800;font-size:1.1rem;color:var(--primary);display:flex;align-items:center;gap:8px}
+        .nav a{color:var(--muted);text-decoration:none;font-size:0.85rem;margin-left:20px}
+        .nav a:hover{color:var(--primary)}
+        .hero{text-align:center;padding:70px 0 40px}
+        .badge{display:inline-block;background:var(--primary-light);color:var(--primary);padding:4px 14px;border-radius:16px;font-size:0.75rem;font-weight:600;margin-bottom:16px}
+        .hero h1{font-size:2.8rem;font-weight:900;margin-bottom:14px}
+        .hero p{color:var(--muted);font-size:1rem;max-width:500px;margin:0 auto 28px;line-height:1.6}
+        .btns{display:flex;gap:12px;justify-content:center}
+        .btn{padding:11px 24px;border-radius:8px;font-size:0.9rem;font-weight:600;text-decoration:none;border:none;cursor:pointer}
+        .btn-primary{background:var(--primary);color:white}
+        .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+        .chat-demo{max-width:500px;margin:40px auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+        .chat-header{padding:14px 20px;background:var(--primary);color:white;font-weight:700;font-size:0.9rem;display:flex;align-items:center;gap:8px}
+        .chat-body{padding:20px;min-height:300px;display:flex;flex-direction:column;gap:12px}
+        .msg{max-width:80%;padding:10px 14px;border-radius:12px;font-size:0.85rem;line-height:1.5}
+        .msg-bot{background:#f1f5f9;align-self:flex-start;border-bottom-left-radius:4px}
+        .msg-user{background:var(--primary);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+        .chat-input{display:flex;padding:12px;border-top:1px solid var(--border);gap:8px}
+        .chat-input input{flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:0.85rem}
+        .chat-input button{padding:10px 16px;background:var(--primary);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:0.85rem}
+        .features{padding:50px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+        .feat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px;transition:all 0.2s}
+        .feat:hover{border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+        .feat h3{font-size:0.9rem;margin-bottom:6px}
+        .feat p{font-size:0.8rem;color:var(--muted);line-height:1.5}
+        .code-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin:30px 0}
+        .code-section h2{font-size:1.2rem;margin-bottom:12px;text-align:center}
+        .code-block{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;font-family:monospace;font-size:0.8rem;line-height:1.7;overflow-x:auto}
+        .code-block .kw{color:#c084fc} .code-block .str{color:#86efac} .code-block .cm{color:#64748b}
+        footer{padding:20px 0;border-top:1px solid var(--border);text-align:center;font-size:0.75rem;color:var(--muted)}
+        footer a{color:var(--primary);text-decoration:none}
+        @media(max-width:768px){.features{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><span>&#x1f4ac;</span> MiMo Chat</div>
+            <nav class="nav"><a href="#features">Features</a><a href="#code">Code</a><a href="https://github.com/Jucklie/mimo-chat">GitHub</a></nav>
+        </header>
+        <section class="hero">
+            <div class="badge">MiMo-Reasoning-V2.5</div>
+            <h1>Build Smart Chatbots<br>in Minutes</h1>
+            <p>Framework for building AI chatbots with memory, tools, and personality. Powered by MiMo for deep conversational reasoning.</p>
+            <div class="btns"><a href="#code" class="btn btn-primary">Get Started</a><a href="https://github.com/Jucklie/mimo-chat" class="btn btn-ghost">GitHub</a></div>
+        </section>
+        <section class="chat-demo">
+            <div class="chat-header"><span>&#x1f916;</span> MiMo Assistant</div>
+            <div class="chat-body" id="chatBody">
+                <div class="msg msg-bot">Hi! I am your MiMo-powered assistant. I can help with coding, research, and creative tasks. What would you like to work on?</div>
+                <div class="msg msg-user">Help me write a Python function to parse CSV files with error handling</div>
+                <div class="msg msg-bot">Here is a robust CSV parser with error handling:<br><br><code>def parse_csv(path):<br>&nbsp;&nbsp;try:<br>&nbsp;&nbsp;&nbsp;&nbsp;with open(path) as f:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reader = csv.DictReader(f)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return list(reader)<br>&nbsp;&nbsp;except FileNotFoundError:<br>&nbsp;&nbsp;&nbsp;&nbsp;logger.error(f"File not found: {path}")<br>&nbsp;&nbsp;&nbsp;&nbsp;return []</code></div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendMsg()">
+                <button onclick="sendMsg()">Send</button>
+            </div>
+        </section>
+        <section class="features" id="features">
+            <div class="feat"><h3>&#x1f9e0; Deep Reasoning</h3><p>MiMo-Reasoning-V2.5 enables multi-step thinking, not just pattern matching. Handles complex queries naturally.</p></div>
+            <div class="feat"><h3>&#x1f4be; Persistent Memory</h3><p>Built-in conversation memory with vector search. Your bot remembers context across sessions.</p></div>
+            <div class="feat"><h3>&#x1f527; Tool Calling</h3><p>Connect APIs, databases, and functions. Bot can search the web, run code, and call external services.</p></div>
+            <div class="feat"><h3>&#x1f3ad; Custom Personality</h3><p>Define tone, expertise, and behavior with simple YAML config. From formal assistant to casual friend.</p></div>
+            <div class="feat"><h3>&#x1f310; Multi-Channel</h3><p>Deploy to web, Telegram, Discord, Slack, or WhatsApp with one codebase. Channel adapters included.</p></div>
+            <div class="feat"><h3>&#x26a1; Streaming</h3><p>Real-time token streaming for instant responses. SSE and WebSocket support out of the box.</p></div>
+        </section>
+        <section class="code-section" id="code">
+            <h2>Quick Start</h2>
+            <div class="code-block">
+<span class="cm"># Install</span>
+pip install mimo-chat
+
+<span class="cm"># Create a bot in 5 lines</span>
+<span class="kw">from</span> mimo_chat <span class="kw">import</span> Bot, MiMoEngine
+
+bot = Bot(
+    engine=MiMoEngine(model=<span class="str">"MiMo-Reasoning-V2.5"</span>),
+    personality=<span class="str">"You are a helpful coding assistant"</span>,
+    memory=<span class="kw">True</span>,
+    tools=[<span class="str">"web_search"</span>, <span class="str">"code_exec"</span>]
+)
+
+bot.run(port=<span class="str">8080</span>)
+            </div>
+        </section>
+        <footer>Built by <a href="https://github.com/Jucklie">Jucklie</a> &middot; Powered by <a href="https://platform.xiaomimimo.com">Xiaomi MiMo</a></footer>
+    </div>
+    <script>
+        function sendMsg(){
+            const input=document.getElementById("chatInput");
+            const body=document.getElementById("chatBody");
+            if(!input.value.trim())return;
+            body.innerHTML+=`<div class="msg msg-user">${input.value}</div>`;
+            const q=input.value;input.value="";
+            setTimeout(()=>{body.innerHTML+=`<div class="msg msg-bot">Let me think about that... MiMo is processing your request with deep reasoning to give you the best answer.</div>`;body.scrollTop=body.scrollHeight;},800);
+        }
+    </script>
+</body>
+</html>
